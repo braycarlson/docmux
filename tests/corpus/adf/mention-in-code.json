@@ -1,0 +1,1 @@
+{"version": 1, "type": "doc", "content": [{"type": "codeBlock", "content": [{"type": "mention", "attrs": {"id": "1", "text": "@m"}}, {"type": "text", "text": "x", "marks": [{"type": "strong"}]}]}]}

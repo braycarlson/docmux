@@ -1,0 +1,1 @@
+{"version": 1, "type": "doc", "content": [{"type": "mediaSingle", "attrs": {"layout": "center"}, "content": [{"type": "media", "attrs": {"type": "external", "url": "https://x.y/a.png"}}, {"type": "caption", "content": [{"type": "text", "text": "the caption"}]}]}]}

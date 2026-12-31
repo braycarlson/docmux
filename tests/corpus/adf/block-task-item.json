@@ -1,0 +1,1 @@
+{"version": 1, "type": "doc", "content": [{"type": "taskList", "attrs": {"localId": "l"}, "content": [{"type": "blockTaskItem", "attrs": {"localId": "b", "state": "DONE"}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "a"}]}, {"type": "paragraph", "content": [{"type": "text", "text": "b"}]}]}]}]}

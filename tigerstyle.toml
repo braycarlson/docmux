@@ -1,0 +1,16 @@
+extend_exclude = ["target/**"]
+select = ["ALL"]
+
+parameter_exempt_types = [
+    "Marks",
+    "Option<char>",
+    "Option<u8>",
+    "Result<T, Error>",
+    "char",
+    "impl Iterator<Item = u8>",
+    "u8",
+]
+
+[per-file-ignores]
+"src/bytes.rs" = ["TS022", "TS027"]
+"tests/support/**" = ["TS005", "TS019"]

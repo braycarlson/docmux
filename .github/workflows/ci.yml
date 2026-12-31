@@ -1,0 +1,76 @@
+name: ci
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+    workflow_call:
+
+permissions:
+    contents: read
+
+env:
+    CARGO_TERM_COLOR: always
+
+jobs:
+    ci:
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, macos-latest, windows-latest]
+        runs-on: ${{ matrix.os }}
+        defaults:
+            run:
+                shell: bash
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: dtolnay/rust-toolchain@nightly
+              with:
+                  components: rustfmt
+
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                  components: clippy
+
+            - uses: actions/setup-python@v7
+              with:
+                  python-version: "3.15"
+
+            - uses: Swatinem/rust-cache@v2
+
+            - name: Install dependencies
+              run: pip install jsonschema
+
+            - name: Format
+              run: cargo +nightly fmt --all --check
+
+            - name: Lint
+              run: cargo clippy --workspace --all-targets -- -D warnings
+
+            - name: Test
+              run: cargo test --workspace
+
+            - name: Test release
+              run: cargo test --workspace --release
+
+    fuzz:
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                shell: bash
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: dtolnay/rust-toolchain@nightly
+
+            - uses: Swatinem/rust-cache@v2
+              with:
+                  workspaces: fuzz
+
+            - name: Install cargo-fuzz
+              run: cargo install cargo-fuzz
+
+            - name: Build
+              run: cargo +nightly fuzz build

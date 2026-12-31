@@ -1,0 +1,1 @@
+{"version": 1, "type": "doc", "content": [{"type": "decisionList", "attrs": {"localId": "d"}, "content": [{"type": "decisionItem", "attrs": {"localId": "i", "state": "DECIDED"}, "content": [{"type": "text", "text": "decided"}]}]}]}

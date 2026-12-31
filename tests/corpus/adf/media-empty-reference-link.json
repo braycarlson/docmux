@@ -1,0 +1,1 @@
+{"version": 1, "type": "doc", "content": [{"type": "mediaSingle", "attrs": {"layout": "center"}, "content": [{"type": "media", "azttrs": {"type": "file", "id": "id-1", "collection": "c", "alt": "image-1.png", "width": 540, "height": 309}}], "marks": [{"type": "link", "attrs": {"href": "https://single.example/"}}]}]}

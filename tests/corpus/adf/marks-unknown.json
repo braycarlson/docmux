@@ -1,0 +1,1 @@
+{"version": 1, "type": "doc", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "a", "marks": [{"type": "underline"}, {"type": "textColor", "attrs": {"color": "#f00"}}, {"type": "subsup", "attrs": {"type": "sub"}}]}]}]}
